@@ -1,0 +1,6 @@
+[project]
+name = "dingodot-demo-client"
+version = "0.1.0"
+description = "Minimal MCP client for the public read-only DingoDot demo"
+requires-python = ">=3.12"
+dependencies = ["mcp==2.3.0"]
