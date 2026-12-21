@@ -10,5 +10,8 @@ uv run demo_client.py                       # needs uv; or: pip install mcp==2.3
 
 An optional argument replaces the endpoint, for example a local DingoDot running in demo mode.
 
+The client names itself `dingodot-examples-python` in the MCP handshake (`CLIENT_INFO`), so the operator can count
+how often the example is used; change it freely.
+
 The result keys are still Slovak (`firma`, `vysledok`, `naklady`, `vynosy`, ...). The server explains them in the
 resource `dingodot://glossary/keys`; tool names, parameters and errors are English.
