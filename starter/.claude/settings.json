@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__dingodot-demo__list_companies",
+      "mcp__dingodot-demo__list_books",
+      "mcp__dingodot-demo__chart_of_accounts",
+      "mcp__dingodot-demo__trial_balance",
+      "mcp__dingodot-demo__balance_sheet_and_income_statement",
+      "mcp__dingodot-demo__account_movements",
+      "mcp__dingodot-demo__get_entry",
+      "mcp__dingodot-demo__search_entries",
+      "mcp__dingodot-demo__open_items",
+      "mcp__dingodot-demo__issued_invoices",
+      "mcp__dingodot-demo__fixed_assets",
+      "mcp__dingodot-demo__company_overview",
+      "mcp__dingodot-demo__obligations_calendar",
+      "mcp__dingodot-demo__this_week",
+      "mcp__dingodot-demo__filings",
+      "mcp__dingodot-demo__statutory_limits",
+      "mcp__dingodot-demo__rule_proposals",
+      "mcp__dingodot-demo__question_queue",
+      "mcp__dingodot-demo__optimization_tips",
+      "mcp__dingodot-demo__follow_ups",
+      "mcp__dingodot-demo__cash_outlook"
+    ]
+  }
+}

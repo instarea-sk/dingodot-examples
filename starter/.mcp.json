@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dingodot-demo": {
+      "type": "http",
+      "url": "https://demo.dingodot.sk/mcp"
+    }
+  }
+}
