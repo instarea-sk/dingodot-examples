@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Try DingoDot in 60 seconds
+    url: https://dingodot.eu/try
+    about: Steps per client, what you should see, and what to do on error 429.
+  - name: Tool reference and error codes
+    url: https://dingodot.eu/docs/tools
+    about: Every tool with its parameters, generated from the server. Error codes are on /docs/errors.
+  - name: Report a security problem privately
+    url: https://dingodot.eu/.well-known/security.txt
+    about: Do not open a public issue for a security problem.
+  - name: DingoDot for your own company
+    url: https://dingodot.eu/docs/pricing
+    about: The two options and their status. Access requests by e-mail to ahoj@dingodot.sk.

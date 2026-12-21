@@ -13,3 +13,6 @@ Then start `claude` and ask, for example, "List the companies I can read in Ding
 
 [`run-demo-session.sh`](run-demo-session.sh) does the same headless (`claude -p`), with only those five tools
 allowed. Set `DINGODOT_DEMO_URL` to use another endpoint.
+
+Without any setup: open [`../starter/`](../starter/) in Claude Code. Its `.mcp.json` adds the demo as a project
+server and its `CLAUDE.md` holds the rules for working with the ledger.

@@ -1,0 +1,38 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Shell scripts
+        run: shellcheck claude-code/*.sh
+      - name: Python
+        run: pipx run ruff==0.17.8 check .
+
+  demo:
+    # A short read-only session against the public demo: a few requests, well inside its limits.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Install the MCP SDK
+        run: python3 -m venv .venv && .venv/bin/pip install --quiet mcp==2.3.0
+      - name: Examples match the demo
+        run: .venv/bin/python scripts/check_demo.py
+      - name: Python example runs
+        run: .venv/bin/python python/demo_client.py

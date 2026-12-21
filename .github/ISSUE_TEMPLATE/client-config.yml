@@ -1,0 +1,58 @@
+name: Client configuration report
+description: A configuration for the demo worked, needed changes, or did not work in your client.
+title: "Client config: "
+labels: ["client-config"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Most configurations in the README are labelled "not yet verified by us". A short report from a real client
+        helps every next builder. Do not paste tokens.
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client
+      options:
+        - claude.ai custom connector
+        - Claude Desktop (mcp-remote)
+        - Cursor
+        - VS Code
+        - Claude Code
+        - Other (say which below)
+    validations:
+      required: true
+  - type: input
+    id: client_version
+    attributes:
+      label: Client version
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - Web or mobile
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Works as written in the README
+        - Works with changes (describe below)
+        - Does not work
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: The configuration you used
+      render: json
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: What you changed, the error you saw, the first question that worked.

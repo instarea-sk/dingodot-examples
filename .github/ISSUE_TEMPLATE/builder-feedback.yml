@@ -1,0 +1,54 @@
+name: Feedback from an AI builder
+description: You connected an agent to DingoDot. Tell us what worked, what confused your agent and what is missing.
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying DingoDot. A person reads every report. This issue is public: do not paste tokens, real
+        company data or personal data. If you would rather talk privately, write to ahoj@dingodot.sk.
+  - type: textarea
+    id: building
+    attributes:
+      label: What are you building or trying?
+      description: Your agent, your client, the task you gave it.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client and model
+      placeholder: "Claude Code with ..., Cursor with ..., own agent on the MCP Python SDK, ..."
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked
+  - type: textarea
+    id: confused
+    attributes:
+      label: What confused you or your agent
+      description: Tool names or descriptions, Slovak result keys, errors, limits, a wrong or missing answer.
+  - type: checkboxes
+    id: needs
+    attributes:
+      label: What would you need to use DingoDot for a real company?
+      options:
+        - label: A sandbox company with my own data
+        - label: Writing through the agent, with a person approving each binding step
+        - label: OAuth, so it works as a claude.ai connector
+        - label: English result keys
+        - label: Import from or export to other accounting software
+        - label: Something else (below)
+  - type: dropdown
+    id: who
+    attributes:
+      label: Are you a Slovak s.r.o., or building for one?
+      options:
+        - Yes, my own company
+        - Yes, for a client
+        - No, I am exploring MCP servers
+  - type: textarea
+    id: else
+    attributes:
+      label: Anything else

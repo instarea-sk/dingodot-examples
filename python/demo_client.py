@@ -14,13 +14,16 @@ import json
 import sys
 
 from mcp import Client
+from mcp.types import Implementation
 
 DEMO_URL = "https://demo.dingodot.sk/mcp"
 YEAR = 2026                        # the demo company holds the year 2026
+# Names this example in the MCP handshake, so the operator can count how often it is used. Change it freely.
+CLIENT_INFO = Implementation(name="dingodot-examples-python", version="0.1.1")
 
 
 async def main(url: str) -> int:
-    async with Client(url) as client:
+    async with Client(url, client_info=CLIENT_INFO) as client:
         listed = await client.list_tools()
         print(f"{len(listed.tools)} tools:")
         for tool in listed.tools:
