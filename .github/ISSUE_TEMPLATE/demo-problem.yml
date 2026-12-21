@@ -1,0 +1,66 @@
+name: Report a demo problem
+description: The public demo failed, timed out, or answered something that looks wrong.
+title: "Demo: "
+labels: ["bug", "demo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. This issue is public: do not paste tokens, real company data or personal data.
+        For a security problem, do not open an issue; see [SECURITY.md](https://github.com/instarea-sk/dingodot-examples/blob/main/SECURITY.md).
+        Error 429 means the per-address limit was hit; [Try DingoDot in 60 seconds](https://dingodot.eu/try) explains what to do.
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client
+      options:
+        - Claude Code
+        - claude.ai custom connector
+        - Claude Desktop (mcp-remote)
+        - Cursor
+        - VS Code
+        - Python (official MCP SDK)
+        - Other (say which below)
+    validations:
+      required: true
+  - type: input
+    id: client_version
+    attributes:
+      label: Client and model version
+      placeholder: "Claude Code 2.1, Cursor 2.0, ..."
+  - type: textarea
+    id: what_you_did
+    attributes:
+      label: What you did
+      description: The prompt you gave, or the tool and its arguments.
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: input
+    id: request_id
+    attributes:
+      label: Request id
+      description: The `X-Request-Id` response header or the `correlation_id` of the error object, if you have it.
+      placeholder: req_...
+  - type: input
+    id: error_code
+    attributes:
+      label: HTTP status or error code
+      placeholder: "429, RATE_LIMITED, ..."
+  - type: input
+    id: when
+    attributes:
+      label: When (UTC)
+      placeholder: "2026-12-21 14:05"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed tokens, real company data and personal data from this report.
+          required: true
